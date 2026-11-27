@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Site de réservation de chambres d'hôtel.">
+    <title>Hôtel BEBOY — Réservation</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/script.js"></script>
+</head>
+
+<body>
+    <header class="site-header" id="accueil">
+        <div class="container header-content">
+            <a class="logo" href="#accueil">Hôtel <span>BEBOY</span></a>
+            <nav aria-label="Menu principal">
+                <a class="active" href="#accueil">Accueil</a>
+                <a href="#chambres">Nos chambres</a>
+                <a href="#reservation">Réservation</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button type="button" id="theme-toggle" class="theme-button"
+                aria-label="Activer ou désactiver le mode sombre">🌙 Mode sombre</button>
+        </div>
+
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <p class="eyebrow">BIENVENUE À L’HÔTEL BEBOY</p>
+                <h1>Un séjour confortable, au meilleur prix.</h1>
+                <p>Choisissez votre chambre et effectuez votre réservation en quelques instants.</p>
+                <a class="primary-link" href="#reservation">Réserver maintenant</a>
+            </div>
+        </section>
+        <section class="section container" id="chambres">
+            <div class="section-heading">
+                <p class="eyebrow">HÉBERGEMENT</p>
+                <h2>Découvrez nos chambres</h2>
+                <p>Trois catégories adaptées à vos besoins.</p>
+            </div>
+
+            <div class="rooms-grid">
+                <article class="room-card">
+                    <img src="./images/image chambre.jpg" alt="">
+                    <div class="room-content">
+                        <h3>Chambre simple</h3>
+                        <p>Un espace agréable et fonctionnel, idéal pour une personne.</p>
+                        <p class="room-price">15 000 FCFA <span>/ nuit</span></p>
+                        <p class="capacity">Capacité : 1 personne</p>
+                        <button type="button" class="choose-room" data-room="simple">Choisir cette chambre</button>
+                    </div>
+                </article>
+
+                <article class="room-card">
+                    <img src="./images/chambres deux coucharge.webp" alt="">
+                    <div class="room-content">
+                        <h3>Chambre double</h3>
+                        <p>Une chambre spacieuse et confortable pour un séjour à deux.</p>
+                        <p class="room-price">25 000 FCFA <span>/ nuit</span></p>
+                        <p class="capacity">Capacité : 2 personnes</p>
+                        <button type="button" class="choose-room" data-room="double">Choisir cette chambre</button>
+                    </div>
+                </article>
+                <article class="room-card">
+                    <img src="./images/images de chambre.jpg" alt="">
+                    <div class="room-content">
+                        <h3>Suite</h3>
+                        <p>Un grand espace pour profiter d’un séjour en famille ou entre amis.</p>
+                        <p class="room-price">45 000 FCFA <span>/ nuit</span></p>
+                        <p class="capacity">Capacité : 4 personnes</p>
+                        <button type="button" class="choose-room" data-room="suite">Choisir cette chambre</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <section class="section reservation-section" id="reservation">
+            <div class="container form-layout">
+                <div>
+                    <p class="eyebrow">VOTRE SÉJOUR</p>
+                    <h2>Formulaire de réservation</h2>
+                    <p>Renseignez les informations ci-dessous. Les champs marqués d’un astérisque sont obligatoires.</p>
+                    <div class="notice">
+                        <strong>À savoir :</strong> une remise de 10 % sur le prix des nuits est appliquée à partir de 5
+                        nuits. La taxe de séjour est de 500 FCFA par personne et par nuit.
+                    </div>
+                </div>
+
+                <form id="booking-form" novalidate>
+                    <div class="form-group">
+                        <label for="name">Nom complet *</label>
+                        <input type="text" id="name" name="name" autocomplete="name" required>
+                        <small class="error" id="name-error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Adresse e-mail *</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                        <small class="error" id="email-error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="room">Type de chambre *</label>
+                        <select id="room" name="room" required>
+                            <option value="">-- Choisir une chambre --</option>
+                            <option value="simple">Simple — 15 000 FCFA / nuit</option>
+                            <option value="double">Double — 25 000 FCFA / nuit</option>
+                            <option value="suite">Suite — 45 000 FCFA / nuit</option>
+                        </select>
+                        <small class="error" id="room-error"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="people">Nombre de personnes *</label>
+                        <input type="number" id="people" name="people" min="1" step="1" required>
+                        <small class="error" id="people-error"></small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="arrival">Date d’arrivée *</label>
+                            <input type="date" id="arrival" name="arrival" required>
+                            <small class="error" id="arrival-error"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="departure">Date de départ *</label>
+                            <input type="date" id="departure" name="departure" required>
+                            <small class="error" id="departure-error"></small>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button">Valider la réservation</button>
+                    <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+          </section>
+
+          <section class="section container" id="result-section" hidden>
+      <div class="result-card">
+        <div class="result-heading">
+          <div>
+            <p class="eyebrow">CONFIRMATION</p>
+            <h2>Récapitulatif de la réservation</h2>
+          </div>
+          <button type="button" id="clear-reservation" class="delete-button">Effacer la réservation</button>
+        </div>
+        <div id="reservation-summary"></div>
+      </div>
+    </section>
+
+    </main>
+
+    
+ <footer id="contact">
+    <div class="container footer-content">
+      <p><strong>Hôtel BEBOY</strong>  Votre confort, notre priorité</p>
+      <p>Contact:contact@hotel-beboy.com</p>
+      <p>© 2026 Hôtel BEBOY. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
